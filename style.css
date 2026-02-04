@@ -1,0 +1,33 @@
+body {
+  background: #0f0f0f;
+  font-family: Arial;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+}
+
+textarea, select, button {
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  background: #ff3d00;
+  color: #fff;
+  font-size: 18px;
+}
+
+pre {
+  background: #111;
+  padding: 10px;
+  white-space: pre-wrap;
+}

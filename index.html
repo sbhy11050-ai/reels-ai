@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>AI Reels Generator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+  <h1>🎬 AI Reels Generator</h1>
+
+  <textarea id="idea" placeholder="اكتب فكرة الفيديو هنا..."></textarea>
+
+  <select id="style">
+    <option>سينمائي</option>
+    <option>ديني</option>
+    <option>إعلاني</option>
+    <option>قصصي</option>
+  </select>
+
+  <select id="duration">
+    <option>8</option>
+    <option>15</option>
+    <option>30</option>
+  </select>
+
+  <button onclick="generate()">Generate Reel</button>
+
+  <pre id="output"></pre>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
