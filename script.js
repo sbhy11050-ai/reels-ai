@@ -1,27 +1,47 @@
-function generate() {
-  const idea = document.getElementById("idea").value;
+async function generate() {
+  const idea = document.getElementById("idea").value.trim();
   const style = document.getElementById("style").value;
   const duration = document.getElementById("duration").value;
+  const output = document.getElementById("output");
+  const button = document.getElementById("generateBtn");
 
-  const result = `
-🎯 SCRIPT
-فيديو ${style} مدته ${duration} ثواني
-الفكرة: ${idea}
+  if (!idea) {
+    output.textContent = "من فضلك اكتب فكرة الفيديو أولاً.";
+    return;
+  }
 
-🎬 SCENES
-1) تمهيد بصري هادئ
-2) المشهد الرئيسي
-3) نهاية مؤثرة
+  button.disabled = true;
+  button.textContent = "جاري إنشاء خطة الفيديو...";
+  output.textContent = "جاري الاتصال بالذكاء الاصطناعي...";
 
-🖼 IMAGE PROMPT
-Ultra cinematic, vertical 9:16, dramatic lighting
+  try {
+    const response = await fetch("/api/plan", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        idea,
+        style,
+        duration,
+        channel: "ازرعها صح",
+        language: "Egyptian Arabic"
+      })
+    });
 
-🎥 VIDEO PROMPT
-Smooth camera motion, slow zoom, cinematic
+    const data = await response.json();
 
-🎙 VOICE
-Arabic Egyptian male voice, calm and emotional
-`;
+    if (!response.ok) {
+      throw new Error(data.error || "حدث خطأ أثناء إنشاء الخطة.");
+    }
 
-  document.getElementById("output").textContent = result;
+    output.textContent =
+      data.plan || data.result || JSON.stringify(data, null, 2);
+
+  } catch (error) {
+    output.textContent = "تعذر إنشاء الخطة:\n" + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "إنشاء خطة الفيديو";
+  }
 }
