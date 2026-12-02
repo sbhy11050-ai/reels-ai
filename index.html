@@ -1,35 +1,51 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<title>AI Reels Generator</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>وكيل ازرعها صح الذكي</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <main class="app">
+    <header>
+      <h1>🌱 وكيل ازرعها صح الذكي</h1>
+      <p>استوديو صناعة فيديوهات يوتيوب بالذكاء الاصطناعي</p>
+    </header>
 
-<div class="app">
-  <h1>🎬 AI Reels Generator</h1>
+    <section class="panel">
+      <label for="idea">فكرة الفيديو</label>
+      <textarea id="idea" placeholder="اكتب فكرة الفيديو الزراعي هنا..."></textarea>
 
-  <textarea id="idea" placeholder="اكتب فكرة الفيديو هنا..."></textarea>
+      <label for="style">أسلوب الفيديو</label>
+      <select id="style">
+        <option value="تعليمي">تعليمي</option>
+        <option value="سينمائي">سينمائي</option>
+        <option value="قصصي">قصصي</option>
+        <option value="وثائقي">وثائقي</option>
+      </select>
 
-  <select id="style">
-    <option>سينمائي</option>
-    <option>ديني</option>
-    <option>إعلاني</option>
-    <option>قصصي</option>
-  </select>
+      <label for="duration">مدة الفيديو</label>
+      <select id="duration">
+        <option value="30">30 ثانية</option>
+        <option value="60">دقيقة</option>
+        <option value="180">3 دقائق</option>
+        <option value="300">5 دقائق</option>
+      </select>
 
-  <select id="duration">
-    <option>8</option>
-    <option>15</option>
-    <option>30</option>
-  </select>
+      <button id="generateBtn" onclick="generate()">إنشاء خطة الفيديو</button>
+    </section>
 
-  <button onclick="generate()">Generate Reel</button>
+    <section class="results">
+      <h2>نتيجة الوكيل الذكي</h2>
+      <pre id="output">ستظهر هنا خطة الفيديو والسيناريو والمشاهد.</pre>
+    </section>
 
-  <pre id="output"></pre>
-</div>
+    <footer>
+      <p>ازرعها صح 🌿 معلومة زراعية موثوقة في كل فيديو</p>
+    </footer>
+  </main>
 
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
